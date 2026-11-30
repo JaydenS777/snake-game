@@ -39,88 +39,179 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
 
+/**
+ * Builds and updates the game sidebar, playfield, shop and full-layout overlays; renders sprites on canvases.
+ */
 public class GameView {
+    /** Configured game background color. */
     static final String GAME_BACKGROUND_COLOR = "#07210b";
+    /** Configured timer progress full width. */
     private static final double TIMER_PROGRESS_FULL_WIDTH = 320;
+    /** Configured timer progress height. */
     private static final double TIMER_PROGRESS_HEIGHT = 12;
 
+    /** Stores grid canvas for this component. */
     public Canvas gridCanvas;
+    /** Stores gc for this component. */
     public GraphicsContext gc;
+    /** Separate snake rendering layer supporting independent opacity changes. */
     private Canvas snakeCanvas;
+    /** Stores snake graphics for this component. */
     private GraphicsContext snakeGraphics;
 
+    /** Text control for game over. */
     public Label gameOverLabel;
+    /** Text control for game won. */
     public Label gameWonLabel;
+    /** Text control for score. */
     public Label scoreLabel;
+    /** Stores score hud for this component. */
     public HBox scoreHud;
+    /** Text control for time. */
     public Label timeLabel;
+    /** Stores time hud for this component. */
     public VBox timeHud;
+    /** Stores time progress fill for this component. */
     public Rectangle timeProgressFill;
+    /** Button control for restart. */
     public Button restartButton;
+    /** Stores game over overlay for this component. */
     public StackPane gameOverOverlay;
+    /** Text control for final score. */
     public Label finalScoreLabel;
+    /** Button control for game over restart. */
     public Button gameOverRestartButton;
+    /** Button control for game over exit. */
     public Button gameOverExitButton;
+    /** Stores pause overlay for this component. */
     public StackPane pauseOverlay;
+    /** Button control for resume. */
     public Button resumeButton;
+    /** Button control for pause restart. */
     public Button pauseRestartButton;
+    /** Button control for exit to menu. */
     public Button exitToMenuButton;
+    /** Stores resume countdown overlay for this component. */
     public StackPane resumeCountdownOverlay;
+    /** Text control for resume countdown. */
     public Label resumeCountdownLabel;
+    /** Stores shop overlay for this component. */
     public StackPane shopOverlay;
+    /** Button control for shop refresh. */
     public Button shopRefreshButton;
+    /** Button control for shop back. */
     public Button shopBackButton;
+    /** Button control for shop continue. */
     public Button shopContinueButton;
+    /** Text control for shop points. */
     public Label shopPointsLabel;
+    /** Text control for shop refresh count. */
     public Label shopRefreshCountLabel;
+    /** Text control for choose skill. */
     private Label chooseSkill;
+    /** Stores shop skill card views for this component. */
     private final List<ShopSkillCardView> shopSkillCardViews = new ArrayList<>();
+    /** Stores shop skill purchase handler for this component. */
     private Consumer<ShopSkill> shopSkillPurchaseHandler = skill -> { };
+    /** Stores owned skills grid for this component. */
     private GridPane ownedSkillsGrid;
+    /** Stores owned skills scroll for this component. */
     private ScrollPane ownedSkillsScroll;
+    /** Displayed revive card used as the flight animation origin. */
     private ImageView ownedReviveImage;
+    /** Stores revive animation for this component. */
     private ReviveAnimation reviveAnimation;
+    /** Stores owned skill card width for this component. */
     private DoubleBinding ownedSkillCardWidth;
+    /** Tracks game over vis. */
     private boolean gameOverVis = false;
+    /** Tracks game won vis. */
     private boolean gameWonVis = false;
 
+    /** Stores game for this component. */
     private Game game;
+    /** Stores init x for this component. */
     private double initX;
+    /** Stores init y for this component. */
     private double initY;
+    /** Stores full scale for this component. */
     private double fullScale = 1;
+    /** Stores pause panel for this component. */
     private VBox pausePanel;
+    /** Stores game over panel for this component. */
     private VBox gameOverPanel;
+    /** Stores shop panel for this component. */
     private VBox shopPanel;
+    /** Stores game playfield for this component. */
     private StackPane gamePlayfield;
+    /** Stores current snake for this component. */
     private Snake currentSnake;
+    /** Stores current coins for this component. */
     private List<Coin> currentCoins;
+    /** Stores current obstacle for this component. */
     private Obstacle currentObstacle;
+    /** Timeline controlling time progress. */
     private Timeline timeProgressTimeline;
+    /** Cached shop skill images artwork or sprite view. */
     private final Map<ShopSkill, Image> shopSkillImages = new EnumMap<>(ShopSkill.class);
+    /**
+     * Creates a new GameView instance.
+     * @param game run model containing dimensions and currency
+     */
     public GameView(Game game) {
         this.game = game;
     }
 
+    /**
+     * Shows or hides the full-layout pause overlay.
+     * @param paused whether the pause overlay should be visible
+     */
     public void setPaused(boolean paused) {
         pauseOverlay.setVisible(paused);
     }
 
+    /**
+     * Sets the countdown text and hides its overlay when the text is empty.
+     * @param number countdown text, or empty text to hide it
+     */
     public void showResumeCountdown(String number) {
         resumeCountdownLabel.setText(number);
         resumeCountdownOverlay.setVisible(!number.isEmpty());
     }
 
+    /**
+     * Updates the shop state and makes the shop overlay visible.
+     * @param points spendable coin balance to display
+     * @param refreshesUsed refresh count for this visit
+     * @param offers current three-slot offer list
+     * @param ownedSkills snapshot of owned counts by skill type
+     * @param bodySegments number of body segments excluding the head
+     * @param purchasesThisVisit successful purchase count for this shop visit
+     */
     public void showShop(int points, int refreshesUsed, List<ShopSkill> offers,
                          Map<ShopSkill, Integer> ownedSkills, int bodySegments, int purchasesThisVisit) {
         updateShop(points, refreshesUsed, offers, ownedSkills, bodySegments, purchasesThisVisit);
         setShopVisible(true);
     }
 
+    /**
+     * Sets both visibility and layout participation of the shop overlay.
+     * @param visible whether to show the overlay
+     */
     public void setShopVisible(boolean visible) {
         shopOverlay.setVisible(visible);
         shopOverlay.setManaged(visible);
     }
 
+    /**
+     * Updates shop balance, limits and exactly three offer cards from the supplied state.
+     * @param points spendable coin balance to display
+     * @param refreshesUsed refresh count for this visit
+     * @param offers current three-slot offer list
+     * @param ownedSkills snapshot of owned counts by skill type
+     * @param bodySegments number of body segments excluding the head
+     * @param purchasesThisVisit successful purchase count for this shop visit
+     */
     public void updateShop(int points, int refreshesUsed, List<ShopSkill> offers,
                            Map<ShopSkill, Integer> ownedSkills, int bodySegments, int purchasesThisVisit) {
         shopPointsLabel.setText(shopPointsText(points));
@@ -137,10 +228,18 @@ public class GameView {
         }
     }
 
+    /**
+     * Sets the callback for card purchases; null installs a no-op handler.
+     * @param handler purchase callback, or null to disable handling
+     */
     public void setShopSkillPurchaseHandler(Consumer<ShopSkill> handler) {
         shopSkillPurchaseHandler = handler == null ? skill -> { } : handler;
     }
 
+    /**
+     * Rebuilds the two-column owned-card grid, deduplicating card types and displaying stack counts for upgrades and revives.
+     * @param ownedSkills snapshot of owned counts by skill type
+     */
     public void updateOwnedSkills(Map<ShopSkill, Integer> ownedSkills) {
         if (ownedSkillsGrid == null) {
             return;
@@ -177,6 +276,11 @@ public class GameView {
         }
     }
 
+    /**
+     * Creates the canvases, HUD, overlays and shop controls for the supplied initial run; layout assembly follows separately.
+     * @param snek snake model whose cells and state are used
+     * @param coins current collectible list
+     */
     public void makeScene(Snake snek, List<Coin> coins) {
         for (ShopSkill skill : ShopSkill.values()) {
             shopSkillImages.put(skill, new Image("resources/views/res/" + skill.imageResource()));
@@ -390,6 +494,11 @@ public class GameView {
         shopOverlay.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
     }
 
+    /**
+     * Builds the sidebar hourglass, time label and progress track.
+     * @param css stylesheet resource path
+     * @return the calculated or created VBox
+     */
     private VBox createTimerHud(String css) {
         Label hourglass = new Label("⌛");
         hourglass.getStyleClass().add("timer-hourglass");
@@ -418,6 +527,10 @@ public class GameView {
         return hud;
     }
 
+    /**
+     * Assembles the sidebar and playfield with full-layout pause, game-over, countdown, shop and revival layers.
+     * @return the calculated or created StackPane
+     */
     public StackPane createGameLayout() {
         String css = "resources/views/styling.css";
         Label heading = new Label("SNAKE");
@@ -488,6 +601,10 @@ public class GameView {
         return root;
     }
 
+    /**
+     * Scrolls the owned revive card into view and animates it towards the full-layout centre.
+     * @param onFinished callback invoked when revival completes
+     */
     void playReviveAnimation(Runnable onFinished) {
         if (ownedReviveImage != null) {
             ownedSkillsScroll.applyCss();
@@ -503,14 +620,25 @@ public class GameView {
         reviveAnimation.play(ownedReviveImage, shopSkillImages.get(ShopSkill.REVIVE), onFinished);
     }
 
+    /**
+     * Cancels the revival animation without invoking its completion callback.
+     */
     void stopReviveAnimation() {
         reviveAnimation.stop();
     }
 
+    /**
+     * Sets only the snake layer opacity for immunity flicker.
+     * @param opacity snake layer opacity
+     */
     void setSnakeOpacity(double opacity) {
         snakeCanvas.setOpacity(opacity);
     }
 
+    /**
+     * Binds overlay visibility and scales central panels to the full logical layout.
+     * @param root full logical game layout hosting overlays
+     */
     private void configureWindowOverlays(StackPane root) {
         for (StackPane overlay : List.of(pauseOverlay, gameOverOverlay, resumeCountdownOverlay)) {
             overlay.setMinSize(0, 0);
@@ -530,6 +658,11 @@ public class GameView {
         resumeCountdownLabel.scaleYProperty().bind(overlayScale);
     }
 
+    /**
+     * Creates an unsmoothed, aspect-preserving shop-currency icon.
+     * @param size drawing or icon square size in pixels
+     * @return the calculated or created ImageView
+     */
     private ImageView createShopCoinIcon(double size) {
         ImageView icon = new ImageView(new Image("resources/views/res/shop-coin.png"));
         icon.setFitWidth(size);
@@ -539,10 +672,21 @@ public class GameView {
         return icon;
     }
 
+    /**
+     * Creates a standard pause-menu button.
+     * @param text button label
+     * @return the calculated or created Button
+     */
     private Button createPauseButton(String text) {
         return createOverlayButton(text, "pause-menu-button");
     }
 
+    /**
+     * Creates an overlay button with the supplied text and CSS class.
+     * @param text button label
+     * @param styleClass CSS class applied to the button
+     * @return the calculated or created Button
+     */
     private Button createOverlayButton(String text, String styleClass) {
         Button button = new Button(text);
         button.getStyleClass().add(styleClass);
@@ -550,14 +694,25 @@ public class GameView {
         return button;
     }
 
+    /**
+     * Displays one shop offer and forwards enabled mouse or keyboard purchases.
+     */
     private final class ShopSkillCardView {
+        /** Configured card aspect ratio. */
         private static final double CARD_ASPECT_RATIO = 1402.0 / 1122.0;
 
+        /** Stores root for this component. */
         private final StackPane root = new StackPane();
+        /** Cached card image artwork or sprite view. */
         private final ImageView cardImage = new ImageView();
+        /** Stores tooltip for this component. */
         private final Tooltip tooltip = new Tooltip("Click the card to buy");
+        /** Stores skill for this component. */
         private ShopSkill skill;
 
+        /**
+         * Prevents instantiation of this utility class.
+         */
         private ShopSkillCardView() {
             root.getStyleClass().add("shop-skill-card-image");
             root.setAlignment(Pos.CENTER);
@@ -591,12 +746,23 @@ public class GameView {
             });
         }
 
+        /**
+         * Forwards an enabled card's current offer to the purchase callback.
+         */
         private void purchaseCurrentSkill() {
             if (skill != null && !root.isDisabled()) {
                 shopSkillPurchaseHandler.accept(skill);
             }
         }
 
+        /**
+         * Changes the displayed offer, accessibility text and purchase-enabled state of a shop card.
+         * @param newSkill new offer to display
+         * @param balance available coin balance before payment
+         * @param ownedCount recorded count of this skill
+         * @param bodySegments number of body segments excluding the head
+         * @param limitReached whether the visit purchase limit is reached
+         */
         private void update(ShopSkill newSkill, int balance, int ownedCount, int bodySegments, boolean limitReached) {
             skill = newSkill;
             cardImage.setImage(shopSkillImages.get(newSkill));
@@ -609,6 +775,14 @@ public class GameView {
         }
     }
 
+    /**
+     * Applies the requested stage mode, remembers render models and fits the canvas without changing the logical grid.
+     * @param fullScreen whether full-screen display is requested
+     * @param primaryStage shared JavaFX application stage
+     * @param obstacle obstacle model for occupied-cell checks or drawing
+     * @param snek snake model whose cells and state are used
+     * @param coins current collectible list
+     */
     public void scaleToFullscreen(boolean fullScreen, Stage primaryStage, Obstacle obstacle, Snake snek, List<Coin> coins) {
         if (primaryStage.isFullScreen() != fullScreen) {
             primaryStage.setFullScreen(fullScreen);
@@ -619,6 +793,9 @@ public class GameView {
         fitCanvasToPlayfield();
     }
 
+    /**
+     * Fits both canvases uniformly inside playfield insets and redraws the current models.
+     */
     private void fitCanvasToPlayfield() {
         if (gamePlayfield == null || gridCanvas == null || gamePlayfield.getWidth() <= 0
                 || gamePlayfield.getHeight() <= 0 || currentSnake == null || currentCoins == null) {
@@ -643,6 +820,9 @@ public class GameView {
         }
     }
 
+    /**
+     * Updates game labels and HUD text sizes from the current canvas scale.
+     */
     private void updateDisplayTextScale() {
         double textScale = Math.max(1.0, DisplayScale.uiScale(fullScale));
         gameOverLabel.setFont(new Font("Arial", 25 * textScale));
@@ -656,6 +836,15 @@ public class GameView {
         timeLabel.setStyle("-fx-font-size: " + (32 * textScale) + "px;");
     }
 
+    /**
+     * Redraws background, coins and snake; the obstacle overload also caches models and draws obstacle cells. Its final two legacy arguments are unused.
+     * @param coins current collectible list
+     * @param snek snake model whose cells and state are used
+     * @param obstacle obstacle model for occupied-cell checks or drawing
+     * @param gc background canvas drawing context
+     * @param a unused legacy flag
+     * @param b unused legacy number
+     */
     public void drawGrid(List<Coin> coins, Snake snek, Obstacle obstacle, GraphicsContext gc, boolean a, int b) {
         currentSnake = snek;
         currentCoins = coins;
@@ -672,6 +861,12 @@ public class GameView {
         }
     }
 
+    /**
+     * Redraws background, coins and snake; the obstacle overload also caches models and draws obstacle cells. Its final two legacy arguments are unused.
+     * @param coins current collectible list
+     * @param snek snake model whose cells and state are used
+     * @param gc background canvas drawing context
+     */
     private void drawGrid(List<Coin> coins, Snake snek, GraphicsContext gc) {
         drawGameBackground(gc);
 
@@ -680,6 +875,10 @@ public class GameView {
         drawSnake(snek);
     }
 
+    /**
+     * Clears the separate snake canvas and draws body sprites, seams and head.
+     * @param snek snake model whose cells and state are used
+     */
     private void drawSnake(Snake snek) {
         snakeGraphics.clearRect(0, 0, snakeCanvas.getWidth(), snakeCanvas.getHeight());
         snakeGraphics.setImageSmoothing(false);
@@ -691,6 +890,11 @@ public class GameView {
         drawHead(snek);
     }
 
+    /**
+     * Draws a separator between each pair of neighbouring snake segments.
+     * @param body snake positions ordered from tail towards head
+     * @param head current head grid position
+     */
     private void drawBodySeams(List<Point> body, Point head) {
         double cellSize = game.getMultiplier() * fullScale;
         snakeGraphics.setStroke(Color.web("#24581d"));
@@ -703,6 +907,12 @@ public class GameView {
         }
     }
 
+    /**
+     * Draws a path-oriented segment separator, duplicating it at wrapped board edges where needed.
+     * @param from starting grid cell
+     * @param direction path direction in clockwise degrees from up
+     * @param cellSize logical size of a square cell in pixels
+     */
     private void drawBodySeam(Point from, int direction, double cellSize) {
         double centerX = (from.x + 0.5) * cellSize;
         double centerY = (from.y + 0.5) * cellSize;
@@ -725,19 +935,40 @@ public class GameView {
         }
     }
 
+    /**
+     * Draws a vertical separator centred on a segment boundary.
+     * @param x horizontal coordinate
+     * @param centerY vertical centre in canvas pixels
+     * @param halfSpan half the separator length in pixels
+     */
     private void drawVerticalSeam(double x, double centerY, double halfSpan) {
         snakeGraphics.strokeLine(x, centerY - halfSpan, x, centerY + halfSpan);
     }
 
+    /**
+     * Draws a horizontal separator centred on a segment boundary.
+     * @param centerX horizontal centre in canvas pixels
+     * @param y vertical coordinate
+     * @param halfSpan half the separator length in pixels
+     */
     private void drawHorizontalSeam(double centerX, double y, double halfSpan) {
         snakeGraphics.strokeLine(centerX - halfSpan, y, centerX + halfSpan, y);
     }
 
+    /**
+     * Fills the entire grid canvas with the configured solid dark green.
+     * @param graphics drawing context receiving the image
+     */
     private void drawGameBackground(GraphicsContext graphics) {
         graphics.setFill(Color.web(GAME_BACKGROUND_COLOR));
         graphics.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
     }
 
+    /**
+     * Draws collectibles at their scaled grid positions with image smoothing disabled.
+     * @param coins current collectible list
+     * @param gc background canvas drawing context
+     */
     private void drawCoins(List<Coin> coins, GraphicsContext gc) {
         gc.setImageSmoothing(false);
         for (Coin coin : coins) {
@@ -749,6 +980,10 @@ public class GameView {
         gc.setImageSmoothing(true);
     }
 
+    /**
+     * Draws the rotated head sprite centred on its grid cell.
+     * @param snek snake model whose cells and state are used
+     */
     private void drawHead(Snake snek) {
         double cellSize = game.getMultiplier() * fullScale;
         double drawSize = cellSize * 1.2;
@@ -757,6 +992,14 @@ public class GameView {
                 head.x * cellSize + cellSize / 2, head.y * cellSize + cellSize / 2, drawSize);
     }
 
+    /**
+     * Draws the tail or a path-oriented body sprite at a segment position; corners currently reuse the body sprite.
+     * @param snek snake model whose cells and state are used
+     * @param body snake positions ordered from tail towards head
+     * @param head current head grid position
+     * @param point grid position of the segment
+     * @param index segment index in the tail-to-head body list
+     */
     private void drawBody(Snake snek, List<Point> body, Point head, Point point, int index) {
         int rotation;
         SnakeSpriteSheet.SpriteRegion sprite;
@@ -782,6 +1025,15 @@ public class GameView {
                 point.x * cellSize + cellSize / 2, point.y * cellSize + cellSize / 2, drawSize);
     }
 
+    /**
+     * Draws a source-sheet rectangle centred, rotated and scaled on the snake canvas.
+     * @param sheet source sprite-sheet image
+     * @param sprite source rectangle in the sprite sheet
+     * @param rotation clockwise drawing rotation in degrees
+     * @param centerX horizontal centre in canvas pixels
+     * @param centerY vertical centre in canvas pixels
+     * @param drawSize destination sprite size in pixels
+     */
     private void drawSprite(Image sheet, SnakeSpriteSheet.SpriteRegion sprite, int rotation,
                             double centerX, double centerY, double drawSize) {
         snakeGraphics.save();
@@ -793,6 +1045,10 @@ public class GameView {
         snakeGraphics.restore();
     }
 
+    /**
+     * Synchronizes the full-layout game-over overlay and final score with the snake death state.
+     * @param snek snake model whose cells and state are used
+     */
     public void gameOver(Snake snek) {
         if (snek.getDead() && !gameOverVis) {
             gameOverVis = true;
@@ -807,6 +1063,9 @@ public class GameView {
         restartButton.setVisible(shouldShowRestartButton(game.gameWon()));
     }
 
+    /**
+     * Synchronizes the victory label and restart button with the model's win state.
+     */
     public void gameWon() {
         if (game.gameWon() && !gameWonVis) {
             gameWonVis = true;
@@ -818,22 +1077,44 @@ public class GameView {
         restartButton.setVisible(shouldShowRestartButton(game.gameWon()));
     }
 
+    /**
+     * Returns whether the game-over overlay should be visible.
+     * @param gameOver whether the run has ended in death
+     * @return the supplied game-over state
+     */
     static boolean shouldShowGameOverOverlay(boolean gameOver) {
         return gameOver;
     }
 
+    /**
+     * Formats the final score label.
+     * @param score final spendable point balance
+     * @return the calculated or created text
+     */
     static String finalScoreText(int score) {
         return "Final Score: " + score;
     }
 
+    /**
+     * Returns whether the standalone victory restart button should be visible.
+     * @param gameWon whether the run has been won
+     * @return the supplied victory state
+     */
     static boolean shouldShowRestartButton(boolean gameWon) {
         return gameWon;
     }
 
+    /**
+     * Refreshes the sidebar spendable-coin text from the model.
+     */
     public void updateScoreLabel() {
         scoreLabel.setText(shopPointsText(game.getScorePoints()));
     }
 
+    /**
+     * Updates countdown text and resets or empties the progress fill at its endpoints.
+     * @param remainingSeconds remaining countdown time in seconds
+     */
     public void updateTimeLabel(int remainingSeconds) {
         timeLabel.setText(timeText(remainingSeconds));
         if (remainingSeconds <= 0) {
@@ -845,6 +1126,9 @@ public class GameView {
         }
     }
 
+    /**
+     * Starts a full-to-empty linear sixty-second progress animation.
+     */
     public void startTimeProgress() {
         stopTimeProgress();
         timeProgressFill.setWidth(TIMER_PROGRESS_FULL_WIDTH);
@@ -854,6 +1138,9 @@ public class GameView {
         timeProgressTimeline.playFromStart();
     }
 
+    /**
+     * Pauses the progress animation when it is running.
+     */
     public void pauseTimeProgress() {
         if (timeProgressTimeline != null
                 && timeProgressTimeline.getStatus() == javafx.animation.Animation.Status.RUNNING) {
@@ -861,6 +1148,9 @@ public class GameView {
         }
     }
 
+    /**
+     * Resumes the progress animation when it is paused.
+     */
     public void resumeTimeProgress() {
         if (timeProgressTimeline != null
                 && timeProgressTimeline.getStatus() == javafx.animation.Animation.Status.PAUSED) {
@@ -868,6 +1158,9 @@ public class GameView {
         }
     }
 
+    /**
+     * Stops and discards the progress animation.
+     */
     public void stopTimeProgress() {
         if (timeProgressTimeline != null) {
             timeProgressTimeline.stop();
@@ -875,16 +1168,31 @@ public class GameView {
         }
     }
 
+    /**
+     * Formats nonnegative remaining time as minutes and seconds; negative input displays zero.
+     * @param remainingSeconds remaining countdown time in seconds
+     * @return the calculated or created text
+     */
     static String timeText(int remainingSeconds) {
         int seconds = Math.max(0, remainingSeconds);
         return String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60);
     }
 
+    /**
+     * Returns the remaining fraction of sixty seconds clamped between zero and one.
+     * @param remainingSeconds remaining countdown time in seconds
+     * @return the remaining fraction of sixty seconds clamped between zero and one
+     */
     static double timeProgress(int remainingSeconds) {
         return Math.max(0.0, Math.min(1.0,
                 remainingSeconds / (double) ShopCountdown.DURATION_SECONDS));
     }
 
+    /**
+     * Formats a coin balance with locale-independent grouping separators.
+     * @param points spendable coin balance to display
+     * @return the calculated or created text
+     */
     static String shopPointsText(int points) {
         return String.format(Locale.ROOT, "%,d", points);
     }

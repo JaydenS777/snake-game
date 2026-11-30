@@ -25,39 +25,75 @@ import java.util.List;
 
 /** Plays over a snapshot of the current game-over screen. */
 final class ReviveAnimation {
+    /** Configured log. */
     private static final System.Logger LOG = System.getLogger(ReviveAnimation.class.getName());
+    /** Configured width. */
     private static final double WIDTH = 1280;
+    /** Configured height. */
     private static final double HEIGHT = 720;
+    /** Configured crack. */
     private static final double CRACK = 1.24;
+    /** Configured shatter. */
     private static final double SHATTER = 2.24;
+    /** Configured impact. */
     private static final double IMPACT = 3.18;
+    /** Configured end. */
     private static final double END = 3.58;
+    /** Configured purple. */
     private static final Color PURPLE = Color.web("#dd8aff");
+    /** Configured gold. */
     private static final Color GOLD = Color.web("#ffe18a");
+    /** Configured shatter background. */
     private static final Color SHATTER_BACKGROUND = Color.web("#0d0815");
+    /** Configured crack color. */
     private static final Color CRACK_COLOR = Color.web("#f1dcff");
+    /** Configured crack glow. */
     private static final Color CRACK_GLOW = Color.color(.65, .25, .94, .35);
+    /** Stores root for this component. */
     private final StackPane root;
+    /** Stores overlay for this component. */
     private final Canvas overlay = new Canvas();
+    /** Stores graphics for this component. */
     private final GraphicsContext graphics = overlay.getGraphicsContext2D();
+    /** Stores rays for this component. */
     private final List<Point[]> rays = new ArrayList<>();
+    /** Stores shards for this component. */
     private final List<Shard> shards = new ArrayList<>();
+    /** Stores transition for this component. */
     private Transition transition;
+    /** Callback identifying the current revival, cleared before completion runs. */
     private Runnable completion;
+    /** Stores watched window for this component. */
     private Window watchedWindow;
+    /** Whether window focus loss interrupted playback. */
     private boolean interrupted;
+    /** Stores focus listener for this component. */
     private final ChangeListener<Boolean> focusListener = (property, previous, focused) -> focusChanged(focused);
+    /** Cached screen artwork or sprite view. */
     private Image screen;
+    /** Cached card artwork or sprite view. */
     private Image card;
+    /** Cached bright card artwork or sprite view. */
     private Image brightCard;
+    /** Cached shard images artwork or sprite view. */
     private Image[] shardImages;
+    /** Cached aura artwork or sprite view. */
     private final Image aura = makeAura();
+    /** Stores origin for this component. */
     private Point origin;
+    /** Stores origin width for this component. */
     private double originWidth;
+    /** Stores origin height for this component. */
     private double originHeight;
+    /** Stores final width for this component. */
     private double finalWidth;
+    /** Configured center. */
     private static final Point CENTER = new Point(WIDTH / 2, HEIGHT / 2);
 
+    /**
+     * Creates a new ReviveAnimation instance.
+     * @param root full logical game layout hosting overlays
+     */
     ReviveAnimation(StackPane root) {
         this.root = root;
         overlay.setVisible(false);
@@ -72,6 +108,12 @@ final class ReviveAnimation {
         prepareCracks();
     }
 
+    /**
+     * Begins revival over a snapshot of the current game-over layout, using the source card position when available.
+     * @param source source image or card node for this operation
+     * @param card revive card artwork
+     * @param onFinished callback invoked when revival completes
+     */
     void play(Node source, Image card, Runnable onFinished) {
         stop();
         if (root.getScene() == null || root.getWidth() <= 0 || root.getHeight() <= 0) {
@@ -95,6 +137,12 @@ final class ReviveAnimation {
         }
     }
 
+    /**
+     * Loads bright card artwork, resolves its origin and asynchronously snapshots the existing layout.
+     * @param source source image or card node for this operation
+     * @param card revive card artwork
+     * @param onFinished callback invoked when revival completes
+     */
     private void capture(Node source, Image card, Runnable onFinished) {
         if (this.card == null) {
             this.card = new Image(card.getUrl(), 420, 525, true, true);
@@ -129,6 +177,11 @@ final class ReviveAnimation {
         }, parameters, new WritableImage((int) WIDTH, (int) HEIGHT));
     }
 
+    /**
+     * Pre-renders snapshot shards and starts the timed flash, crack, shatter, flight and burst sequence.
+     * @param snapshot captured game-over image
+     * @param onFinished callback invoked when revival completes
+     */
     private void startPlayback(Image snapshot, Runnable onFinished) {
         screen = snapshot;
         shardImages = bakeShards(snapshot);
@@ -137,6 +190,10 @@ final class ReviveAnimation {
         transition = new Transition() {
             { setCycleDuration(Duration.seconds(END)); }
 
+            /**
+             * Renders the transition at the supplied normalized animation fraction, recovering on rendering failure.
+             * @param fraction normalized JavaFX transition progress
+             */
             @Override
             protected void interpolate(double fraction) {
                 try {
@@ -151,6 +208,10 @@ final class ReviveAnimation {
         transition.play();
     }
 
+    /**
+     * Suspends the overlay on focus loss and completes pending revival safely after focus returns.
+     * @param focused whether the window now has focus
+     */
     private void focusChanged(boolean focused) {
         if (completion == null) return;
         if (!focused) {
@@ -167,18 +228,30 @@ final class ReviveAnimation {
         }
     }
 
+    /**
+     * Logs a rendering failure and completes the current revival when it has not been interrupted.
+     * @param pending completion callback identifying the active revival
+     * @param error rendering failure to report
+     */
     private void recover(Runnable pending, RuntimeException error) {
         if (completion != pending) return;
         LOG.log(System.Logger.Level.WARNING, "Revive animation could not finish rendering.", error);
         if (!interrupted) finish(pending);
     }
 
+    /**
+     * Completes the matching pending revival exactly once after releasing animation resources.
+     * @param pending completion callback identifying the active revival
+     */
     private void finish(Runnable pending) {
         if (completion != pending) return;
         stop();
         pending.run();
     }
 
+    /**
+     * Stops the transition, removes the focus listener and clears transient images without invoking completion.
+     */
     void stop() {
         if (watchedWindow != null) {
             watchedWindow.focusedProperty().removeListener(focusListener);
@@ -195,6 +268,9 @@ final class ReviveAnimation {
         overlay.setVisible(false);
     }
 
+    /**
+     * Builds deterministic crack rays and polygon fragments for the animation canvas.
+     */
     private void prepareCracks() {
         Point hub = new Point(637, 327);
         Point[] edges = {new Point(0, 0), new Point(300, 0), new Point(665, 0), new Point(982, 0),
@@ -220,6 +296,10 @@ final class ReviveAnimation {
         }
     }
 
+    /**
+     * Calculates the bounds, centre and outward motion of a polygon fragment.
+     * @param polygon ordered vertices of the fragment polygon
+     */
     private void addShard(Point... polygon) {
         double minX = WIDTH, minY = HEIGHT, maxX = 0, maxY = 0, x = 0, y = 0;
         for (Point point : polygon) {
@@ -243,6 +323,11 @@ final class ReviveAnimation {
                 Math.cos(angle) * speed, Math.sin(angle) * speed, (i * 7 % 13 - 6) * 13));
     }
 
+    /**
+     * Extracts and masks each fragment from the snapshot once before playback.
+     * @param snapshot captured game-over image
+     * @return the calculated or created fragment images
+     */
     private Image[] bakeShards(Image snapshot) {
         var format = PixelFormat.getIntArgbPreInstance();
         var reader = snapshot.getPixelReader();
@@ -266,6 +351,12 @@ final class ReviveAnimation {
         return result;
     }
 
+    /**
+     * Brightens opaque pixels bordering transparent fragment edges in place.
+     * @param pixels mutable row-major ARGB pixel buffer
+     * @param width available width in pixels
+     * @param height available height in pixels
+     */
     private static void outlineShard(int[] pixels, int width, int height) {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -284,6 +375,13 @@ final class ReviveAnimation {
         }
     }
 
+    /**
+     * Tests a point against a polygon using ray crossing.
+     * @param polygon ordered vertices of the fragment polygon
+     * @param x horizontal coordinate
+     * @param y vertical coordinate
+     * @return true if the tested point is inside the polygon
+     */
     private static boolean contains(Point[] polygon, double x, double y) {
         boolean inside = false;
         Point previous = polygon[polygon.length - 1];
@@ -297,6 +395,11 @@ final class ReviveAnimation {
         return inside;
     }
 
+    /**
+     * Creates a brighter copy of an image while retaining alpha values.
+     * @param source source image or card node for this operation
+     * @return the calculated or created image
+     */
     private static Image brighten(Image source) {
         var format = PixelFormat.getIntArgbInstance();
         int width = (int) source.getWidth(), height = (int) source.getHeight();
@@ -314,10 +417,19 @@ final class ReviveAnimation {
         return result;
     }
 
+    /**
+     * Brightens one colour channel with saturation at 255.
+     * @param channel colour channel in the range zero to 255
+     * @return the brightened channel value capped at 255
+     */
     private static int lighten(int channel) {
         return Math.min(255, (int) (channel * 1.55 + 16));
     }
 
+    /**
+     * Renders and caches a soft transparent purple glow texture.
+     * @return the calculated or created image
+     */
     private static Image makeAura() {
         Canvas canvas = new Canvas(192, 192);
         GraphicsContext graphics = canvas.getGraphicsContext2D();
@@ -330,6 +442,10 @@ final class ReviveAnimation {
         return canvas.snapshot(parameters, null);
     }
 
+    /**
+     * Renders the complete revival frame at the supplied sequence time.
+     * @param time elapsed sequence time in seconds
+     */
     private void draw(double time) {
         if (screen == null) return;
         graphics.save();
@@ -360,6 +476,10 @@ final class ReviveAnimation {
         graphics.restore();
     }
 
+    /**
+     * Draws a border-emphasized flash at the owned card's original position.
+     * @param intensity normalized flash brightness
+     */
     private void drawCardFlash(double intensity) {
         double x = origin.x - originWidth / 2;
         double y = origin.y - originHeight / 2;
@@ -381,6 +501,10 @@ final class ReviveAnimation {
         graphics.restore();
     }
 
+    /**
+     * Draws staggered growing fracture lines over the snapshot.
+     * @param elapsed elapsed active animation time in seconds
+     */
     private void drawCracks(double elapsed) {
         graphics.save();
         for (int i = 0; i < rays.size(); i++) {
@@ -393,6 +517,12 @@ final class ReviveAnimation {
         graphics.restore();
     }
 
+    /**
+     * Draws a partially revealed polyline with a luminous crack outline.
+     * @param points spendable coin balance to display
+     * @param progress normalized progress through this animation phase
+     * @param width crack stroke width in pixels
+     */
     private void trace(Point[] points, double progress, double width) {
         if (progress <= 0) return;
         graphics.beginPath();
@@ -410,6 +540,10 @@ final class ReviveAnimation {
         graphics.stroke();
     }
 
+    /**
+     * Draws fading fragments with outward motion, rotation and downward acceleration.
+     * @param elapsed elapsed active animation time in seconds
+     */
     private void drawShards(double elapsed) {
         double p = clamp(elapsed / .63);
         if (p >= 1) return;
@@ -427,6 +561,10 @@ final class ReviveAnimation {
         }
     }
 
+    /**
+     * Draws the travelling card above its aura, trail and screen fragments.
+     * @param progress normalized progress through this animation phase
+     */
     private void drawFlight(double progress) {
         Flight front = flightAt(progress);
         drawAura(front.position, 88 + front.width, .50 + .44 * progress);
@@ -440,6 +578,11 @@ final class ReviveAnimation {
         }
     }
 
+    /**
+     * Calculates eased card position, size and tilt along its curved path to screen centre.
+     * @param progress normalized progress through this animation phase
+     * @return the calculated or created flight frame
+     */
     private Flight flightAt(double progress) {
         double eased = progress * progress * (3 - 2 * progress);
         double arc = Math.sin(Math.PI * eased);
@@ -448,6 +591,12 @@ final class ReviveAnimation {
                 mix(originWidth, finalWidth, eased), mix(originHeight, 480, eased), -19 * arc);
     }
 
+    /**
+     * Draws the cached glow around a position.
+     * @param position grid position copied into the coin
+     * @param radius aura radius in canvas pixels
+     * @param alpha drawing opacity
+     */
     private void drawAura(Point position, double radius, double alpha) {
         graphics.save();
         graphics.setGlobalAlpha(clamp(alpha));
@@ -455,6 +604,15 @@ final class ReviveAnimation {
         graphics.restore();
     }
 
+    /**
+     * Draws a rotated card with opacity and a blend towards the bright artwork.
+     * @param position grid position copied into the coin
+     * @param width available width in pixels
+     * @param height available height in pixels
+     * @param rotation clockwise drawing rotation in degrees
+     * @param alpha drawing opacity
+     * @param light blend towards the bright card image
+     */
     private void drawCard(Point position, double width, double height, double rotation, double alpha, double light) {
         graphics.save();
         graphics.setGlobalAlpha(clamp(alpha));
@@ -468,6 +626,10 @@ final class ReviveAnimation {
         graphics.restore();
     }
 
+    /**
+     * Draws the central revival glow, expanding rings and particles.
+     * @param time elapsed sequence time in seconds
+     */
     private void drawBurst(double time) {
         graphics.save();
         drawAura(CENTER, 470 + time * 200, .8 * (1 - time / .4));
@@ -493,15 +655,58 @@ final class ReviveAnimation {
         graphics.restore();
     }
 
+    /**
+     * Calculates a smooth flash around a peak time, returning zero outside its duration.
+     * @param time elapsed sequence time in seconds
+     * @param peak flash peak time in seconds
+     * @return smooth flash intensity between zero and one
+     */
     private static double pulse(double time, double peak) {
         double p = Math.abs(time - peak) / .23;
         return p >= 1 ? 0 : (1 + Math.cos(Math.PI * p)) / 2;
     }
 
+    /**
+     * Clamps a value to the inclusive range zero to one.
+     * @param x value to clamp
+     * @return the supplied value limited to [0, 1]
+     */
     private static double clamp(double x) { return Math.clamp(x, 0, 1); }
+    /**
+     * Linearly interpolates between two scalar values.
+     * @param a starting scalar value
+     * @param b ending scalar value
+     * @param t interpolation amount
+     * @return the scalar value a + (b - a) * t
+     */
     private static double mix(double a, double b, double t) { return a + (b - a) * t; }
+    /**
+     * Immutable coordinate in the revival animation canvas.
+     * @param x horizontal coordinate
+     * @param y vertical coordinate
+     */
     private record Point(double x, double y) { }
+    /**
+     * Position, dimensions and tilt of a revival card at one animation instant.
+     * @param position grid position copied into the coin
+     * @param width available width in pixels
+     * @param height available height in pixels
+     * @param tilt card tilt in degrees
+     */
     private record Flight(Point position, double width, double height, double tilt) { }
+    /**
+     * Polygon, source bounds and motion parameters of one shattered snapshot fragment.
+     * @param polygon ordered vertices of the fragment polygon
+     * @param left left source pixel bound
+     * @param top top source pixel bound
+     * @param width available width in pixels
+     * @param height available height in pixels
+     * @param x horizontal coordinate
+     * @param y vertical coordinate
+     * @param dx horizontal motion coefficient
+     * @param dy vertical motion coefficient
+     * @param spin fragment rotation coefficient
+     */
     private record Shard(Point[] polygon, int left, int top, int width, int height,
                          double x, double y, double dx, double dy, double spin) { }
 }
