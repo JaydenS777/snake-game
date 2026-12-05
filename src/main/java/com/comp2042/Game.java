@@ -3,7 +3,7 @@ package com.comp2042;
 import javafx.scene.paint.Color;
 
 /**
- * Stores board dimensions, movement speed, growth score and spendable coin balance for one run.
+ * Stores board dimensions, movement speed and spendable coin balance for one endless run.
  */
 public class Game {
     /** Stores color for this component. */
@@ -12,14 +12,10 @@ public class Game {
     private int width;
     /** Stores height for this component. */
     private int height;
-    /** Growth score used by the win condition; separate from spendable points. */
-    private int score;
-    /** Growth-score threshold required to win. */
-    private int maxScore;
+    /** Spendable coin balance used for purchases and the survival score. */
+    private int scorePoints;
     /** Logical pixel size of one square grid cell. */
     private double multiplier;
-    /** Spendable coin balance used for shop purchases and refreshes. */
-    private int scorePoints;
     /** Stores speed for this component. */
     private double speed;
     /** Tracks power up. */
@@ -60,32 +56,8 @@ public class Game {
         this.powerUp = powerUp;
         width = x;
         height = y;
-        maxScore = x * y - 2;
         this.powerUp = powerUp;
         multiplier = cellSize;
-    }
-
-    /**
-     * Tests whether the growth score equals the current win threshold.
-     * @return true only when the growth score equals the win threshold
-     */
-    public boolean gameWon() {
-        return score == maxScore;
-    }
-
-    /**
-     * Increments the growth score by one; does not change spendable points.
-     */
-    public void incScore() {
-        score++;
-    }
-
-    /**
-     * Reduces the win threshold by the obstacle count minus one.
-     * @param num obstacle count used to reduce the win threshold by num minus one
-     */
-    public void decMaxScore(int num) {
-        this.maxScore -= (num - 1);
     }
 
     /**
@@ -105,10 +77,9 @@ public class Game {
     }
 
     /**
-     * Clears both the growth score and spendable point balance.
+     * Clears the spendable point balance.
      */
     public void resetScore() {
-        score = 0;
         scorePoints = 0;
     }
 

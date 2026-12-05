@@ -67,13 +67,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#snakeCanvas" tabindex="0">snakeCanvas</a></li>
 <li><a href="#snakeGraphics" tabindex="0">snakeGraphics</a></li>
 <li><a href="#gameOverLabel" tabindex="0">gameOverLabel</a></li>
-<li><a href="#gameWonLabel" tabindex="0">gameWonLabel</a></li>
 <li><a href="#scoreLabel" tabindex="0">scoreLabel</a></li>
 <li><a href="#scoreHud" tabindex="0">scoreHud</a></li>
 <li><a href="#timeLabel" tabindex="0">timeLabel</a></li>
 <li><a href="#timeHud" tabindex="0">timeHud</a></li>
 <li><a href="#timeProgressFill" tabindex="0">timeProgressFill</a></li>
-<li><a href="#restartButton" tabindex="0">restartButton</a></li>
 <li><a href="#gameOverOverlay" tabindex="0">gameOverOverlay</a></li>
 <li><a href="#finalScoreLabel" tabindex="0">finalScoreLabel</a></li>
 <li><a href="#gameOverRestartButton" tabindex="0">gameOverRestartButton</a></li>
@@ -99,7 +97,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#reviveAnimation" tabindex="0">reviveAnimation</a></li>
 <li><a href="#ownedSkillCardWidth" tabindex="0">ownedSkillCardWidth</a></li>
 <li><a href="#gameOverVis" tabindex="0">gameOverVis</a></li>
-<li><a href="#gameWonVis" tabindex="0">gameWonVis</a></li>
 <li><a href="#game" tabindex="0">game</a></li>
 <li><a href="#initX" tabindex="0">initX</a></li>
 <li><a href="#initY" tabindex="0">initY</a></li>
@@ -155,10 +152,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#drawBody(com.comp2042.Snake,java.util.List,java.awt.Point,java.awt.Point,int)" tabindex="0">drawBody(Snake, List, Point, Point, int)</a></li>
 <li><a href="#drawSprite(javafx.scene.image.Image,com.comp2042.SnakeSpriteSheet.SpriteRegion,int,double,double,double)" tabindex="0">drawSprite(Image, SnakeSpriteSheet.SpriteRegion, int, double, double, double)</a></li>
 <li><a href="#gameOver(com.comp2042.Snake)" tabindex="0">gameOver(Snake)</a></li>
-<li><a href="#gameWon()" tabindex="0">gameWon()</a></li>
 <li><a href="#shouldShowGameOverOverlay(boolean)" tabindex="0">shouldShowGameOverOverlay(boolean)</a></li>
 <li><a href="#finalScoreText(int)" tabindex="0">finalScoreText(int)</a></li>
-<li><a href="#shouldShowRestartButton(boolean)" tabindex="0">shouldShowRestartButton(boolean)</a></li>
 <li><a href="#updateScoreLabel()" tabindex="0">updateScoreLabel()</a></li>
 <li><a href="#updateTimeLabel(int)" tabindex="0">updateTimeLabel(int)</a></li>
 <li><a href="#startTimeProgress()" tabindex="0">startTimeProgress()</a></li>
@@ -296,16 +291,6 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Stores game playfield for this component.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second even-row-color"><code><a href="#gameWonLabel" class="member-name-link">gameWonLabel</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Text control for game won.</div>
-</div>
-<div class="col-first odd-row-color"><code>private boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#gameWonVis" class="member-name-link">gameWonVis</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Tracks game won vis.</div>
-</div>
 <div class="col-first even-row-color"><code>javafx.scene.canvas.GraphicsContext</code></div>
 <div class="col-second even-row-color"><code><a href="#gc" class="member-name-link">gc</a></code></div>
 <div class="col-last even-row-color">
@@ -362,128 +347,123 @@ loadScripts(document, 'script');</script>
 <div class="block">Button control for pause restart.</div>
 </div>
 <div class="col-first odd-row-color"><code>javafx.scene.control.Button</code></div>
-<div class="col-second odd-row-color"><code><a href="#restartButton" class="member-name-link">restartButton</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#resumeButton" class="member-name-link">resumeButton</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Button control for restart.</div>
-</div>
-<div class="col-first even-row-color"><code>javafx.scene.control.Button</code></div>
-<div class="col-second even-row-color"><code><a href="#resumeButton" class="member-name-link">resumeButton</a></code></div>
-<div class="col-last even-row-color">
 <div class="block">Button control for resume.</div>
 </div>
-<div class="col-first odd-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second odd-row-color"><code><a href="#resumeCountdownLabel" class="member-name-link">resumeCountdownLabel</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
+<div class="col-second even-row-color"><code><a href="#resumeCountdownLabel" class="member-name-link">resumeCountdownLabel</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Text control for resume countdown.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.layout.StackPane</code></div>
-<div class="col-second even-row-color"><code><a href="#resumeCountdownOverlay" class="member-name-link">resumeCountdownOverlay</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>javafx.scene.layout.StackPane</code></div>
+<div class="col-second odd-row-color"><code><a href="#resumeCountdownOverlay" class="member-name-link">resumeCountdownOverlay</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Stores resume countdown overlay for this component.</div>
 </div>
-<div class="col-first odd-row-color"><code>private <a href="ReviveAnimation.html" title="class in com.comp2042">ReviveAnimation</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#reviveAnimation" class="member-name-link">reviveAnimation</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private <a href="ReviveAnimation.html" title="class in com.comp2042">ReviveAnimation</a></code></div>
+<div class="col-second even-row-color"><code><a href="#reviveAnimation" class="member-name-link">reviveAnimation</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Stores revive animation for this component.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.layout.HBox</code></div>
-<div class="col-second even-row-color"><code><a href="#scoreHud" class="member-name-link">scoreHud</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>javafx.scene.layout.HBox</code></div>
+<div class="col-second odd-row-color"><code><a href="#scoreHud" class="member-name-link">scoreHud</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Stores score hud for this component.</div>
 </div>
-<div class="col-first odd-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second odd-row-color"><code><a href="#scoreLabel" class="member-name-link">scoreLabel</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
+<div class="col-second even-row-color"><code><a href="#scoreLabel" class="member-name-link">scoreLabel</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Text control for score.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.control.Button</code></div>
-<div class="col-second even-row-color"><code><a href="#shopBackButton" class="member-name-link">shopBackButton</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>javafx.scene.control.Button</code></div>
+<div class="col-second odd-row-color"><code><a href="#shopBackButton" class="member-name-link">shopBackButton</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Button control for shop back.</div>
 </div>
-<div class="col-first odd-row-color"><code>javafx.scene.control.Button</code></div>
-<div class="col-second odd-row-color"><code><a href="#shopContinueButton" class="member-name-link">shopContinueButton</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>javafx.scene.control.Button</code></div>
+<div class="col-second even-row-color"><code><a href="#shopContinueButton" class="member-name-link">shopContinueButton</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Button control for shop continue.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.layout.StackPane</code></div>
-<div class="col-second even-row-color"><code><a href="#shopOverlay" class="member-name-link">shopOverlay</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>javafx.scene.layout.StackPane</code></div>
+<div class="col-second odd-row-color"><code><a href="#shopOverlay" class="member-name-link">shopOverlay</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Stores shop overlay for this component.</div>
 </div>
-<div class="col-first odd-row-color"><code>private javafx.scene.layout.VBox</code></div>
-<div class="col-second odd-row-color"><code><a href="#shopPanel" class="member-name-link">shopPanel</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private javafx.scene.layout.VBox</code></div>
+<div class="col-second even-row-color"><code><a href="#shopPanel" class="member-name-link">shopPanel</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Stores shop panel for this component.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second even-row-color"><code><a href="#shopPointsLabel" class="member-name-link">shopPointsLabel</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color"><code><a href="#shopPointsLabel" class="member-name-link">shopPointsLabel</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Text control for shop points.</div>
 </div>
-<div class="col-first odd-row-color"><code>javafx.scene.control.Button</code></div>
-<div class="col-second odd-row-color"><code><a href="#shopRefreshButton" class="member-name-link">shopRefreshButton</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>javafx.scene.control.Button</code></div>
+<div class="col-second even-row-color"><code><a href="#shopRefreshButton" class="member-name-link">shopRefreshButton</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Button control for shop refresh.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second even-row-color"><code><a href="#shopRefreshCountLabel" class="member-name-link">shopRefreshCountLabel</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color"><code><a href="#shopRefreshCountLabel" class="member-name-link">shopRefreshCountLabel</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Text control for shop refresh count.</div>
 </div>
-<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="GameView.ShopSkillCardView.html" title="class in com.comp2042">GameView.ShopSkillCardView</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#shopSkillCardViews" class="member-name-link">shopSkillCardViews</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="GameView.ShopSkillCardView.html" title="class in com.comp2042">GameView.ShopSkillCardView</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#shopSkillCardViews" class="member-name-link">shopSkillCardViews</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Stores shop skill card views for this component.</div>
 </div>
-<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="ShopSkill.html" title="enum class in com.comp2042">ShopSkill</a>, javafx.scene.image.Image&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#shopSkillImages" class="member-name-link">shopSkillImages</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="ShopSkill.html" title="enum class in com.comp2042">ShopSkill</a>, javafx.scene.image.Image&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#shopSkillImages" class="member-name-link">shopSkillImages</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Cached shop skill images artwork or sprite view.</div>
 </div>
-<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a><wbr>&lt;<a href="ShopSkill.html" title="enum class in com.comp2042">ShopSkill</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#shopSkillPurchaseHandler" class="member-name-link">shopSkillPurchaseHandler</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a><wbr>&lt;<a href="ShopSkill.html" title="enum class in com.comp2042">ShopSkill</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#shopSkillPurchaseHandler" class="member-name-link">shopSkillPurchaseHandler</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Stores shop skill purchase handler for this component.</div>
 </div>
-<div class="col-first even-row-color"><code>private javafx.scene.canvas.Canvas</code></div>
-<div class="col-second even-row-color"><code><a href="#snakeCanvas" class="member-name-link">snakeCanvas</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private javafx.scene.canvas.Canvas</code></div>
+<div class="col-second odd-row-color"><code><a href="#snakeCanvas" class="member-name-link">snakeCanvas</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Separate snake rendering layer supporting independent opacity changes.</div>
 </div>
-<div class="col-first odd-row-color"><code>private javafx.scene.canvas.GraphicsContext</code></div>
-<div class="col-second odd-row-color"><code><a href="#snakeGraphics" class="member-name-link">snakeGraphics</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private javafx.scene.canvas.GraphicsContext</code></div>
+<div class="col-second even-row-color"><code><a href="#snakeGraphics" class="member-name-link">snakeGraphics</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Stores snake graphics for this component.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.layout.VBox</code></div>
-<div class="col-second even-row-color"><code><a href="#timeHud" class="member-name-link">timeHud</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>javafx.scene.layout.VBox</code></div>
+<div class="col-second odd-row-color"><code><a href="#timeHud" class="member-name-link">timeHud</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Stores time hud for this component.</div>
 </div>
-<div class="col-first odd-row-color"><code>javafx.scene.control.Label</code></div>
-<div class="col-second odd-row-color"><code><a href="#timeLabel" class="member-name-link">timeLabel</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
+<div class="col-second even-row-color"><code><a href="#timeLabel" class="member-name-link">timeLabel</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Text control for time.</div>
 </div>
-<div class="col-first even-row-color"><code>javafx.scene.shape.Rectangle</code></div>
-<div class="col-second even-row-color"><code><a href="#timeProgressFill" class="member-name-link">timeProgressFill</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>javafx.scene.shape.Rectangle</code></div>
+<div class="col-second odd-row-color"><code><a href="#timeProgressFill" class="member-name-link">timeProgressFill</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Stores time progress fill for this component.</div>
 </div>
-<div class="col-first odd-row-color"><code>private javafx.animation.Timeline</code></div>
-<div class="col-second odd-row-color"><code><a href="#timeProgressTimeline" class="member-name-link">timeProgressTimeline</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private javafx.animation.Timeline</code></div>
+<div class="col-second even-row-color"><code><a href="#timeProgressTimeline" class="member-name-link">timeProgressTimeline</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Timeline controlling time progress.</div>
 </div>
-<div class="col-first even-row-color"><code>private static final double</code></div>
-<div class="col-second even-row-color"><code><a href="#TIMER_PROGRESS_FULL_WIDTH" class="member-name-link">TIMER_PROGRESS_FULL_WIDTH</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private static final double</code></div>
+<div class="col-second odd-row-color"><code><a href="#TIMER_PROGRESS_FULL_WIDTH" class="member-name-link">TIMER_PROGRESS_FULL_WIDTH</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Configured timer progress full width.</div>
 </div>
-<div class="col-first odd-row-color"><code>private static final double</code></div>
-<div class="col-second odd-row-color"><code><a href="#TIMER_PROGRESS_HEIGHT" class="member-name-link">TIMER_PROGRESS_HEIGHT</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private static final double</code></div>
+<div class="col-second even-row-color"><code><a href="#TIMER_PROGRESS_HEIGHT" class="member-name-link">TIMER_PROGRESS_HEIGHT</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Configured timer progress height.</div>
 </div>
 </div>
@@ -646,74 +626,64 @@ loadScripts(document, 'script');</script>
 <div class="block">Synchronizes the full-layout game-over overlay and final score with the snake death state.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#gameWon()" class="member-name-link">gameWon</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Synchronizes the victory label and restart button with the model's win state.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#makeScene(com.comp2042.Snake,java.util.List)" class="member-name-link">makeScene</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#makeScene(com.comp2042.Snake,java.util.List)" class="member-name-link">makeScene</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Coin.html" title="class in com.comp2042">Coin</a>&gt;&nbsp;coins)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Creates the canvases, HUD, overlays and shop controls for the supplied initial run; layout assembly follows separately.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pauseTimeProgress()" class="member-name-link">pauseTimeProgress</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pauseTimeProgress()" class="member-name-link">pauseTimeProgress</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Pauses the progress animation when it is running.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#playReviveAnimation(java.lang.Runnable)" class="member-name-link">playReviveAnimation</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;onFinished)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#playReviveAnimation(java.lang.Runnable)" class="member-name-link">playReviveAnimation</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;onFinished)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Scrolls the owned revive card into view and animates it towards the full-layout centre.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resumeTimeProgress()" class="member-name-link">resumeTimeProgress</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resumeTimeProgress()" class="member-name-link">resumeTimeProgress</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Resumes the progress animation when it is paused.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scaleToFullscreen(boolean,javafx.stage.Stage,com.comp2042.Obstacle,com.comp2042.Snake,java.util.List)" class="member-name-link">scaleToFullscreen</a><wbr>(boolean&nbsp;fullScreen,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scaleToFullscreen(boolean,javafx.stage.Stage,com.comp2042.Obstacle,com.comp2042.Snake,java.util.List)" class="member-name-link">scaleToFullscreen</a><wbr>(boolean&nbsp;fullScreen,
  javafx.stage.Stage&nbsp;primaryStage,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Coin.html" title="class in com.comp2042">Coin</a>&gt;&nbsp;coins)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Applies the requested stage mode, remembers render models and fits the canvas without changing the logical grid.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPaused(boolean)" class="member-name-link">setPaused</a><wbr>(boolean&nbsp;paused)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPaused(boolean)" class="member-name-link">setPaused</a><wbr>(boolean&nbsp;paused)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Shows or hides the full-layout pause overlay.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setShopSkillPurchaseHandler(java.util.function.Consumer)" class="member-name-link">setShopSkillPurchaseHandler</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="ShopSkill.html" title="enum class in com.comp2042">ShopSkill</a>&gt;&nbsp;handler)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setShopSkillPurchaseHandler(java.util.function.Consumer)" class="member-name-link">setShopSkillPurchaseHandler</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="ShopSkill.html" title="enum class in com.comp2042">ShopSkill</a>&gt;&nbsp;handler)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the callback for card purchases; null installs a no-op handler.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setShopVisible(boolean)" class="member-name-link">setShopVisible</a><wbr>(boolean&nbsp;visible)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setShopVisible(boolean)" class="member-name-link">setShopVisible</a><wbr>(boolean&nbsp;visible)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets both visibility and layout participation of the shop overlay.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSnakeOpacity(double)" class="member-name-link">setSnakeOpacity</a><wbr>(double&nbsp;opacity)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSnakeOpacity(double)" class="member-name-link">setSnakeOpacity</a><wbr>(double&nbsp;opacity)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets only the snake layer opacity for immunity flicker.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shopPointsText(int)" class="member-name-link">shopPointsText</a><wbr>(int&nbsp;points)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shopPointsText(int)" class="member-name-link">shopPointsText</a><wbr>(int&nbsp;points)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Formats a coin balance with locale-independent grouping separators.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shouldShowGameOverOverlay(boolean)" class="member-name-link">shouldShowGameOverOverlay</a><wbr>(boolean&nbsp;gameOver)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns whether the game-over overlay should be visible.</div>
-</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shouldShowRestartButton(boolean)" class="member-name-link">shouldShowRestartButton</a><wbr>(boolean&nbsp;gameWon)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#shouldShowGameOverOverlay(boolean)" class="member-name-link">shouldShowGameOverOverlay</a><wbr>(boolean&nbsp;gameOver)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns whether the standalone victory restart button should be visible.</div>
+<div class="block">Returns whether the game-over overlay should be visible.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showResumeCountdown(java.lang.String)" class="member-name-link">showResumeCountdown</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;number)</code></div>
@@ -899,15 +869,6 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="gameWonLabel">
-<h3>gameWonLabel</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">gameWonLabel</span></div>
-<div class="block">Text control for game won.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="scoreLabel">
 <h3>scoreLabel</h3>
 <div class="horizontal-scroll">
@@ -949,15 +910,6 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.shape.Rectangle</span>&nbsp;<span class="element-name">timeProgressFill</span></div>
 <div class="block">Stores time progress fill for this component.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="restartButton">
-<h3>restartButton</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Button</span>&nbsp;<span class="element-name">restartButton</span></div>
-<div class="block">Button control for restart.</div>
 </div>
 </section>
 </li>
@@ -1183,15 +1135,6 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">gameOverVis</span></div>
 <div class="block">Tracks game over vis.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="gameWonVis">
-<h3>gameWonVis</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">gameWonVis</span></div>
-<div class="block">Tracks game won vis.</div>
 </div>
 </section>
 </li>
@@ -1847,15 +1790,6 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="gameWon()">
-<h3>gameWon</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">gameWon</span>()</div>
-<div class="block">Synchronizes the victory label and restart button with the model's win state.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="shouldShowGameOverOverlay(boolean)">
 <h3>shouldShowGameOverOverlay</h3>
 <div class="horizontal-scroll">
@@ -1881,21 +1815,6 @@ loadScripts(document, 'script');</script>
 <dd><code>score</code> - final spendable point balance</dd>
 <dt>Returns:</dt>
 <dd>the calculated or created text</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="shouldShowRestartButton(boolean)">
-<h3>shouldShowRestartButton</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">shouldShowRestartButton</span><wbr><span class="parameters">(boolean&nbsp;gameWon)</span></div>
-<div class="block">Returns whether the standalone victory restart button should be visible.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>gameWon</code> - whether the run has been won</dd>
-<dt>Returns:</dt>
-<dd>the supplied victory state</dd>
 </dl>
 </div>
 </section>

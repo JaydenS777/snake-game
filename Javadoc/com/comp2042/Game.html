@@ -61,10 +61,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#color" tabindex="0">color</a></li>
 <li><a href="#width" tabindex="0">width</a></li>
 <li><a href="#height" tabindex="0">height</a></li>
-<li><a href="#score" tabindex="0">score</a></li>
-<li><a href="#maxScore" tabindex="0">maxScore</a></li>
-<li><a href="#multiplier" tabindex="0">multiplier</a></li>
 <li><a href="#scorePoints" tabindex="0">scorePoints</a></li>
+<li><a href="#multiplier" tabindex="0">multiplier</a></li>
 <li><a href="#speed" tabindex="0">speed</a></li>
 <li><a href="#powerUp" tabindex="0">powerUp</a></li>
 <li><a href="#noBorder" tabindex="0">noBorder</a></li>
@@ -78,9 +76,6 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#gameWon()" tabindex="0">gameWon()</a></li>
-<li><a href="#incScore()" tabindex="0">incScore()</a></li>
-<li><a href="#decMaxScore(int)" tabindex="0">decMaxScore(int)</a></li>
 <li><a href="#getWidth()" tabindex="0">getWidth()</a></li>
 <li><a href="#getHeight()" tabindex="0">getHeight()</a></li>
 <li><a href="#resetScore()" tabindex="0">resetScore()</a></li>
@@ -109,7 +104,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Game</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Stores board dimensions, movement speed, growth score and spendable coin balance for one run.</div>
+<div class="block">Stores board dimensions, movement speed and spendable coin balance for one endless run.</div>
 </div>
 </section>
 <section class="summary">
@@ -133,35 +128,25 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Stores height for this component.</div>
 </div>
-<div class="col-first even-row-color"><code>private int</code></div>
-<div class="col-second even-row-color"><code><a href="#maxScore" class="member-name-link">maxScore</a></code></div>
+<div class="col-first even-row-color"><code>private double</code></div>
+<div class="col-second even-row-color"><code><a href="#multiplier" class="member-name-link">multiplier</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Growth-score threshold required to win.</div>
-</div>
-<div class="col-first odd-row-color"><code>private double</code></div>
-<div class="col-second odd-row-color"><code><a href="#multiplier" class="member-name-link">multiplier</a></code></div>
-<div class="col-last odd-row-color">
 <div class="block">Logical pixel size of one square grid cell.</div>
 </div>
-<div class="col-first even-row-color"><code>private boolean</code></div>
-<div class="col-second even-row-color"><code><a href="#noBorder" class="member-name-link">noBorder</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#noBorder" class="member-name-link">noBorder</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Tracks no border.</div>
 </div>
-<div class="col-first odd-row-color"><code>private boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#powerUp" class="member-name-link">powerUp</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Tracks power up.</div>
-</div>
-<div class="col-first even-row-color"><code>private int</code></div>
-<div class="col-second even-row-color"><code><a href="#score" class="member-name-link">score</a></code></div>
+<div class="col-first even-row-color"><code>private boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#powerUp" class="member-name-link">powerUp</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Growth score used by the win condition; separate from spendable points.</div>
+<div class="block">Tracks power up.</div>
 </div>
 <div class="col-first odd-row-color"><code>private int</code></div>
 <div class="col-second odd-row-color"><code><a href="#scorePoints" class="member-name-link">scorePoints</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Spendable coin balance used for shop purchases and refreshes.</div>
+<div class="block">Spendable coin balance used for purchases and the survival score.</div>
 </div>
 <div class="col-first even-row-color"><code>private double</code></div>
 <div class="col-second even-row-color"><code><a href="#speed" class="member-name-link">speed</a></code></div>
@@ -218,16 +203,6 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds the supplied amount to the spendable coin balance.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#decMaxScore(int)" class="member-name-link">decMaxScore</a><wbr>(int&nbsp;num)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Reduces the win threshold by the obstacle count minus one.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#gameWon()" class="member-name-link">gameWon</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Tests whether the growth score equals the current win threshold.</div>
-</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.paint.Color</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColor()" class="member-name-link">getColor</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -258,29 +233,24 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the board width in cells.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#incScore()" class="member-name-link">incScore</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNoBorder()" class="member-name-link">isNoBorder</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Increments the growth score by one; does not change spendable points.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNoBorder()" class="member-name-link">isNoBorder</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the difficulty's border-wrapping setting.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPowerUp()" class="member-name-link">isPowerUp</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPowerUp()" class="member-name-link">isPowerUp</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the power-up setting supplied when this run was created.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetScore()" class="member-name-link">resetScore</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Clears both the growth score and spendable point balance.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#spendPoints(int)" class="member-name-link">spendPoints</a><wbr>(int&nbsp;amount)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetScore()" class="member-name-link">resetScore</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Clears the spendable point balance.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#spendPoints(int)" class="member-name-link">spendPoints</a><wbr>(int&nbsp;amount)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Deducts a nonnegative amount only when sufficient points are available.</div>
 </div>
 </div>
@@ -328,20 +298,11 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="score">
-<h3>score</h3>
+<section class="detail" id="scorePoints">
+<h3>scorePoints</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">score</span></div>
-<div class="block">Growth score used by the win condition; separate from spendable points.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="maxScore">
-<h3>maxScore</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">maxScore</span></div>
-<div class="block">Growth-score threshold required to win.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">scorePoints</span></div>
+<div class="block">Spendable coin balance used for purchases and the survival score.</div>
 </div>
 </section>
 </li>
@@ -351,15 +312,6 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">multiplier</span></div>
 <div class="block">Logical pixel size of one square grid cell.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="scorePoints">
-<h3>scorePoints</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">scorePoints</span></div>
-<div class="block">Spendable coin balance used for shop purchases and refreshes.</div>
 </div>
 </section>
 </li>
@@ -447,41 +399,6 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="gameWon()">
-<h3>gameWon</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">gameWon</span>()</div>
-<div class="block">Tests whether the growth score equals the current win threshold.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>true only when the growth score equals the win threshold</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="incScore()">
-<h3>incScore</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">incScore</span>()</div>
-<div class="block">Increments the growth score by one; does not change spendable points.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="decMaxScore(int)">
-<h3>decMaxScore</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">decMaxScore</span><wbr><span class="parameters">(int&nbsp;num)</span></div>
-<div class="block">Reduces the win threshold by the obstacle count minus one.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>num</code> - obstacle count used to reduce the win threshold by num minus one</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="getWidth()">
 <h3>getWidth</h3>
 <div class="horizontal-scroll">
@@ -512,7 +429,7 @@ loadScripts(document, 'script');</script>
 <h3>resetScore</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">resetScore</span>()</div>
-<div class="block">Clears both the growth score and spendable point balance.</div>
+<div class="block">Clears the spendable point balance.</div>
 </div>
 </section>
 </li>

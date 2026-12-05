@@ -61,8 +61,6 @@ public class GameView {
 
     /** Text control for game over. */
     public Label gameOverLabel;
-    /** Text control for game won. */
-    public Label gameWonLabel;
     /** Text control for score. */
     public Label scoreLabel;
     /** Stores score hud for this component. */
@@ -73,8 +71,6 @@ public class GameView {
     public VBox timeHud;
     /** Stores time progress fill for this component. */
     public Rectangle timeProgressFill;
-    /** Button control for restart. */
-    public Button restartButton;
     /** Stores game over overlay for this component. */
     public StackPane gameOverOverlay;
     /** Text control for final score. */
@@ -125,8 +121,6 @@ public class GameView {
     private DoubleBinding ownedSkillCardWidth;
     /** Tracks game over vis. */
     private boolean gameOverVis = false;
-    /** Tracks game won vis. */
-    private boolean gameWonVis = false;
 
     /** Stores game for this component. */
     private Game game;
@@ -302,11 +296,6 @@ public class GameView {
         gameOverLabel.getStylesheets().add(css);
         gameOverLabel.setVisible(false);
 
-        gameWonLabel = new Label("YOU WON!");
-        gameWonLabel.setId("gameWonLabel");
-        gameWonLabel.getStylesheets().add(css);
-        gameWonLabel.setVisible(false);
-
         scoreLabel = new Label(shopPointsText(game.getScorePoints()));
         scoreLabel.setId("scoreLabel");
         scoreLabel.getStylesheets().add(css);
@@ -332,14 +321,6 @@ public class GameView {
         timeLabel.getStylesheets().add(css);
         timeLabel.setVisible(true);
         timeHud = createTimerHud(css);
-
-        restartButton = new Button("Restart");
-        restartButton.setId("restartButton");
-        restartButton.getStylesheets().add(css);
-        restartButton.setFont(new Font("Arial", 18));
-        restartButton.setPrefSize(140, 48);
-        restartButton.setFocusTraversable(false);
-        restartButton.setVisible(false);
 
         pauseOverlay = new StackPane();
         pauseOverlay.setId("pauseOverlay");
@@ -577,12 +558,9 @@ public class GameView {
         gamePlayfield.setMinSize(0, 0);
         gamePlayfield.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         gamePlayfield.getStylesheets().add(css);
-        gamePlayfield.getChildren().addAll(gridCanvas, snakeCanvas, gameOverLabel, gameWonLabel, restartButton);
+        gamePlayfield.getChildren().addAll(gridCanvas, snakeCanvas, gameOverLabel);
         StackPane.setAlignment(gameOverLabel, Pos.TOP_CENTER);
         StackPane.setMargin(gameOverLabel, new Insets(24, 0, 0, 0));
-        StackPane.setAlignment(gameWonLabel, Pos.TOP_CENTER);
-        StackPane.setMargin(gameWonLabel, new Insets(24, 0, 0, 0));
-        StackPane.setAlignment(restartButton, Pos.CENTER);
 
         HBox gameLayout = new HBox(20, sidebar, gamePlayfield);
         gameLayout.setId("gameLayout");
@@ -826,9 +804,6 @@ public class GameView {
     private void updateDisplayTextScale() {
         double textScale = Math.max(1.0, DisplayScale.uiScale(fullScale));
         gameOverLabel.setFont(new Font("Arial", 25 * textScale));
-        gameWonLabel.setFont(new Font("Arial", 25 * textScale));
-        restartButton.setFont(new Font("Arial", 18 * textScale));
-        restartButton.setPrefSize(140 * textScale, 48 * textScale);
         double scoreScale = Math.min(1.5, textScale);
         scoreLabel.setStyle("-fx-font-size: " + (27 * scoreScale) + "px;");
         scoreHud.setScaleX(scoreScale);
@@ -1060,21 +1035,6 @@ public class GameView {
         if (snek.getDead()) {
             finalScoreLabel.setText(finalScoreText(game.getScorePoints()));
         }
-        restartButton.setVisible(shouldShowRestartButton(game.gameWon()));
-    }
-
-    /**
-     * Synchronizes the victory label and restart button with the model's win state.
-     */
-    public void gameWon() {
-        if (game.gameWon() && !gameWonVis) {
-            gameWonVis = true;
-            gameWonLabel.setVisible(true);
-        } else if (!game.gameWon() && gameWonVis) {
-            gameWonVis = false;
-            gameWonLabel.setVisible(false);
-        }
-        restartButton.setVisible(shouldShowRestartButton(game.gameWon()));
     }
 
     /**
@@ -1093,15 +1053,6 @@ public class GameView {
      */
     static String finalScoreText(int score) {
         return "Final Score: " + score;
-    }
-
-    /**
-     * Returns whether the standalone victory restart button should be visible.
-     * @param gameWon whether the run has been won
-     * @return the supplied victory state
-     */
-    static boolean shouldShowRestartButton(boolean gameWon) {
-        return gameWon;
     }
 
     /**

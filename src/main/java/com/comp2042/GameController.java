@@ -87,7 +87,7 @@ public class GameController {
         gameView.showResumeCountdown(number);
         if (!resumeCountdown.isActive()) {
             resumeCountdownRunning = false;
-            if (resumeFromShopCountdown && !gameEnded(game, snek)) {
+            if (resumeFromShopCountdown && !gameEnded(snek)) {
                 resumeFromShopCountdown = false;
                 resumeAnimationAfterCountdown = false;
                 shopOpen = false;
@@ -98,7 +98,7 @@ public class GameController {
                 shopCountdownTimeline.playFromStart();
                 resumeCoinSpawner();
                 resumeInvincibility();
-            } else if (resumeAnimationAfterCountdown && !gameEnded(game, snek)) {
+            } else if (resumeAnimationAfterCountdown && !gameEnded(snek)) {
                 animation.play();
                 if (!shopCountdown.isFinished()) {
                     shopCountdownTimeline.play();
@@ -114,7 +114,7 @@ public class GameController {
      * Ticks active-play time; at zero pauses play, halves snake length, resets visit limits and opens three shop offers.
      */
     private void tickShopCountdown() {
-        if (gameEnded(game, snek)) {
+        if (gameEnded(snek)) {
             shopCountdownTimeline.stop();
             gameView.stopTimeProgress();
             return;
@@ -142,7 +142,7 @@ public class GameController {
      * Starts spawning once, unless the run has ended.
      */
     private void startCoinSpawner() {
-        if (coinSpawnerStarted || gameEnded(game, snek)) {
+        if (coinSpawnerStarted || gameEnded(snek)) {
             return;
         }
         coinSpawnerStarted = true;
@@ -153,13 +153,13 @@ public class GameController {
      * Schedules the next random spawn attempt, respecting the active-coin limit, and reschedules subsequent attempts.
      */
     private void scheduleNextCoinSpawn() {
-        if (!coinSpawnerStarted || gameEnded(game, snek)) {
+        if (!coinSpawnerStarted || gameEnded(snek)) {
             return;
         }
 
         double delaySeconds = CoinSpawnRules.intervalForRoll(random.nextDouble());
         coinSpawnTimeline = new Timeline(new KeyFrame(Duration.seconds(delaySeconds), event -> {
-            if (!coinSpawnerStarted || gameEnded(game, snek)) {
+            if (!coinSpawnerStarted || gameEnded(snek)) {
                 stopCoinSpawner();
                 return;
             }
@@ -350,7 +350,7 @@ public class GameController {
 
     /** Movement timeline; each tick performs movement, collection, drawing and end-state checks. */
     private final Timeline animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-        if (gameEnded(game, snek)) {
+        if (gameEnded(snek)) {
             gameView.stopTimeProgress();
             return;
         }
@@ -369,23 +369,12 @@ public class GameController {
         if (eatenCoin != null) {
             coins.remove(eatenCoin);
             game.addPoints(eatenCoin.getPoints() + skillInventory.bonusPointsFor(eatenCoin));
-            if (eatenCoin.growsSnake()) {
-                game.incScore();
-            }
         }
         keyPressed = false;
         gameView.drawGrid(coins, snek, obstacle, gameView.gc, false, 0);
-        gameView.gameWon();
         gameView.gameOver(snek);
         gameView.updateScoreLabel();
-        if (game.gameWon()) {
-            ((Timeline) event.getSource()).stop();
-            shopCountdownTimeline.stop();
-            gameView.stopTimeProgress();
-            stopCoinSpawner();
-            invincibilityTimeline.stop();
-            gameView.setSnakeOpacity(1);
-        }
+
     }));
 
     /**
@@ -394,7 +383,7 @@ public class GameController {
      */
     void filterMovementKey(KeyEvent event) {
         if (event.getCode().isArrowKey() && !shopOpen && !reviving && !pauseState.isPaused()
-                && !resumeCountdownRunning && !gameEnded(game, snek)) {
+                && !resumeCountdownRunning && !gameEnded(snek)) {
             handle(event);
             event.consume();
         }
@@ -425,7 +414,7 @@ public class GameController {
             return;
         }
 
-        if (event.getCode().isArrowKey() && !gameEnded(game, snek)) {
+        if (event.getCode().isArrowKey() && !gameEnded(snek)) {
             animation.play();
             if (!shopCountdown.isFinished()) {
                 if (shopCountdownTimeline.getStatus() == Animation.Status.STOPPED) {
@@ -436,7 +425,7 @@ public class GameController {
             startCoinSpawner();
         }
 
-        if (!gameEnded(game, snek) && valKey(event.getCode()) && !keyPressed) {
+        if (!gameEnded(snek) && valKey(event.getCode()) && !keyPressed) {
             key = event.getCode();
             keyPressed = true;
         }
@@ -467,7 +456,7 @@ public class GameController {
      * Toggles pause or interrupts a resume countdown while preserving whether movement should resume.
      */
     private void togglePause() {
-        if (gameEnded(game, snek)) {
+        if (gameEnded(snek)) {
             return;
         }
 
@@ -519,7 +508,7 @@ public class GameController {
      * Closes the shop and begins the three-second countdown before the next sixty-second play period.
      */
     public void continueFromShop() {
-        if (!shopOpen || gameEnded(game, snek) || resumeCountdownRunning) {
+        if (!shopOpen || gameEnded(snek) || resumeCountdownRunning) {
             return;
         }
 
@@ -658,7 +647,6 @@ public class GameController {
         shopOffers = List.of();
         gameView.updateOwnedSkills(skillInventory.counts());
 
-        gameView.gameWon();
         gameView.gameOver(snek);
         gameView.updateScoreLabel();
 
@@ -680,12 +668,11 @@ public class GameController {
     }
 
     /**
-     * Tests whether the run is won or the snake is dead.
-     * @param game run model containing dimensions and currency
+     * Tests whether the snake is currently dead.
      * @param snake snake model for this operation
-     * @return true when the game is won or the snake is marked dead
+     * @return true when the snake is marked dead
      */
-    static boolean gameEnded(Game game, Snake snake) {
-        return game.gameWon() || snake.getDead();
+    static boolean gameEnded(Snake snake) {
+        return snake.getDead();
     }
 }

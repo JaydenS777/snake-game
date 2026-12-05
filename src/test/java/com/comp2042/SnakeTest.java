@@ -26,18 +26,16 @@ class SnakeTest {
     }
 
     @Test
-    void reachingWinningScoreEndsTheGame() {
+    void highCoinBalanceDoesNotEndAnEndlessRun() {
         Game game = new Game(20, 20, false, 'N');
         Snake snake = new Snake(20, 20, false, new Obstacle(20, 20));
+        game.addPoints(1_000_000);
 
-        for (int i = 0; i < 20 * 20 - 2; i++) {
-            game.incScore();
-        }
-
-        assertTrue(GameController.gameEnded(game, snake));
+        assertEquals(1_000_000, game.getScorePoints());
+        assertFalse(GameController.gameEnded(snake));
     }
 
-    @Test
+@Test
     void cannotReverseDirectionAndBodyStaysConnected() {
         Obstacle obstacle = new Obstacle(20, 20);
         Snake snake = new Snake(20, 20, false, obstacle);

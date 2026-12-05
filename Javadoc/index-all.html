@@ -383,10 +383,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Tracks dead.</div>
 </dd>
-<dt><a href="com/comp2042/Game.html#decMaxScore(int)" class="member-name-link">decMaxScore(int)</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
-<dd>
-<div class="block">Reduces the win threshold by the obstacle count minus one.</div>
-</dd>
 <dt><a href="com/comp2042/ShopSkill.html#description" class="member-name-link">description</a> - Variable in enum class com.comp2042.<a href="com/comp2042/ShopSkill.html" title="enum class in com.comp2042">ShopSkill</a></dt>
 <dd>
 <div class="block">Stores description for this component.</div>
@@ -694,7 +690,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/Game.html" class="type-name-link" title="class in com.comp2042">Game</a> - Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
-<div class="block">Stores board dimensions, movement speed, growth score and spendable coin balance for one run.</div>
+<div class="block">Stores board dimensions, movement speed and spendable coin balance for one endless run.</div>
 </dd>
 <dt><a href="com/comp2042/Game.html#%3Cinit%3E(int,int,boolean,char)" class="member-name-link">Game(int, int, boolean, char)</a> - Constructor for class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
@@ -728,9 +724,9 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Immutable positive grid dimensions in cells and the logical pixel size of each cell.</div>
 </dd>
-<dt><a href="com/comp2042/GameController.html#gameEnded(com.comp2042.Game,com.comp2042.Snake)" class="member-name-link">gameEnded(Game, Snake)</a> - Static method in class com.comp2042.<a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></dt>
+<dt><a href="com/comp2042/GameController.html#gameEnded(com.comp2042.Snake)" class="member-name-link">gameEnded(Snake)</a> - Static method in class com.comp2042.<a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></dt>
 <dd>
-<div class="block">Tests whether the run is won or the snake is dead.</div>
+<div class="block">Tests whether the snake is currently dead.</div>
 </dd>
 <dt><a href="com/comp2042/GameDimensions.html#gameGrid()" class="member-name-link">gameGrid()</a> - Static method in class com.comp2042.<a href="com/comp2042/GameDimensions.html" title="class in com.comp2042">GameDimensions</a></dt>
 <dd>
@@ -803,22 +799,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/GameViewport.html#%3Cinit%3E(javafx.scene.layout.Region)" class="member-name-link">GameViewport(Region)</a> - Constructor for class com.comp2042.<a href="com/comp2042/GameViewport.html" title="class in com.comp2042">GameViewport</a></dt>
 <dd>
 <div class="block">Creates a new GameViewport instance.</div>
-</dd>
-<dt><a href="com/comp2042/Game.html#gameWon()" class="member-name-link">gameWon()</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
-<dd>
-<div class="block">Tests whether the growth score equals the current win threshold.</div>
-</dd>
-<dt><a href="com/comp2042/GameView.html#gameWon()" class="member-name-link">gameWon()</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>
-<div class="block">Synchronizes the victory label and restart button with the model's win state.</div>
-</dd>
-<dt><a href="com/comp2042/GameView.html#gameWonLabel" class="member-name-link">gameWonLabel</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>
-<div class="block">Text control for game won.</div>
-</dd>
-<dt><a href="com/comp2042/GameView.html#gameWonVis" class="member-name-link">gameWonVis</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>
-<div class="block">Tracks game won vis.</div>
 </dd>
 <dt><a href="com/comp2042/GameView.html#gc" class="member-name-link">gc</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
@@ -1218,10 +1198,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Configured impact.</div>
 </dd>
-<dt><a href="com/comp2042/Game.html#incScore()" class="member-name-link">incScore()</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
-<dd>
-<div class="block">Increments the growth score by one; does not change spendable points.</div>
-</dd>
 <dt><a href="com/comp2042/ViewManager.html#initalizeMainMenu()" class="member-name-link">initalizeMainMenu()</a> - Method in class com.comp2042.<a href="com/comp2042/ViewManager.html" title="class in com.comp2042">ViewManager</a></dt>
 <dd>
 <div class="block">Loads the menu FXML, creates the shared scene and shows the stage in the selected display mode.</div>
@@ -1418,10 +1394,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/ShopRefreshRules.html#MAX_REFRESHES" class="member-name-link">MAX_REFRESHES</a> - Static variable in class com.comp2042.<a href="com/comp2042/ShopRefreshRules.html" title="class in com.comp2042">ShopRefreshRules</a></dt>
 <dd>
 <div class="block">Configured max refreshes.</div>
-</dd>
-<dt><a href="com/comp2042/Game.html#maxScore" class="member-name-link">maxScore</a> - Variable in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
-<dd>
-<div class="block">Growth-score threshold required to win.</div>
 </dd>
 <dt><a href="com/comp2042/CoinSpawnRules.html#MIN_INTERVAL_SECONDS" class="member-name-link">MIN_INTERVAL_SECONDS</a> - Static variable in class com.comp2042.<a href="com/comp2042/CoinSpawnRules.html" title="class in com.comp2042">CoinSpawnRules</a></dt>
 <dd>
@@ -1753,7 +1725,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/Game.html#resetScore()" class="member-name-link">resetScore()</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
-<div class="block">Clears both the growth score and spendable point balance.</div>
+<div class="block">Clears the spendable point balance.</div>
 </dd>
 <dt><a href="com/comp2042/SnakeSpriteSheet.html#RESOURCE" class="member-name-link">RESOURCE</a> - Static variable in class com.comp2042.<a href="com/comp2042/SnakeSpriteSheet.html" title="class in com.comp2042">SnakeSpriteSheet</a></dt>
 <dd>
@@ -1766,10 +1738,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/GameController.html#restart()" class="member-name-link">restart()</a> - Method in class com.comp2042.<a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></dt>
 <dd>
 <div class="block">Resets and starts a new run unless revival is in progress.</div>
-</dd>
-<dt><a href="com/comp2042/GameView.html#restartButton" class="member-name-link">restartButton</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>
-<div class="block">Button control for restart.</div>
 </dd>
 <dt><a href="com/comp2042/PauseState.html#resume()" class="member-name-link">resume()</a> - Method in class com.comp2042.<a href="com/comp2042/PauseState.html" title="class in com.comp2042">PauseState</a></dt>
 <dd>
@@ -1914,10 +1882,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Schedules the next random spawn attempt, respecting the active-coin limit, and reschedules subsequent attempts.</div>
 </dd>
-<dt><a href="com/comp2042/Game.html#score" class="member-name-link">score</a> - Variable in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
-<dd>
-<div class="block">Growth score used by the win condition; separate from spendable points.</div>
-</dd>
 <dt><a href="com/comp2042/GameView.html#scoreHud" class="member-name-link">scoreHud</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
 <div class="block">Stores score hud for this component.</div>
@@ -1928,7 +1892,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/Game.html#scorePoints" class="member-name-link">scorePoints</a> - Variable in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
-<div class="block">Spendable coin balance used for shop purchases and refreshes.</div>
+<div class="block">Spendable coin balance used for purchases and the survival score.</div>
 </dd>
 <dt><a href="com/comp2042/ReviveAnimation.html#screen" class="member-name-link">screen</a> - Variable in class com.comp2042.<a href="com/comp2042/ReviveAnimation.html" title="class in com.comp2042">ReviveAnimation</a></dt>
 <dd>
@@ -2077,10 +2041,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/GameView.html#shouldShowGameOverOverlay(boolean)" class="member-name-link">shouldShowGameOverOverlay(boolean)</a> - Static method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
 <div class="block">Returns whether the game-over overlay should be visible.</div>
-</dd>
-<dt><a href="com/comp2042/GameView.html#shouldShowRestartButton(boolean)" class="member-name-link">shouldShowRestartButton(boolean)</a> - Static method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>
-<div class="block">Returns whether the standalone victory restart button should be visible.</div>
 </dd>
 <dt><a href="com/comp2042/ViewManager.html#showGameView(javafx.scene.Parent)" class="member-name-link">showGameView(Parent)</a> - Method in class com.comp2042.<a href="com/comp2042/ViewManager.html" title="class in com.comp2042">ViewManager</a></dt>
 <dd>

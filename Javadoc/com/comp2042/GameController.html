@@ -124,7 +124,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#valKey(javafx.scene.input.KeyCode)" tabindex="0">valKey(KeyCode)</a></li>
 <li><a href="#reset()" tabindex="0">reset()</a></li>
 <li><a href="#restart()" tabindex="0">restart()</a></li>
-<li><a href="#gameEnded(com.comp2042.Game,com.comp2042.Snake)" tabindex="0">gameEnded(Game, Snake)</a></li>
+<li><a href="#gameEnded(com.comp2042.Snake)" tabindex="0">gameEnded(Snake)</a></li>
 </ol>
 </li>
 </ol>
@@ -376,10 +376,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Restores the tail-half snake, enters three-second immunity and resumes active-play timers.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#gameEnded(com.comp2042.Game,com.comp2042.Snake)" class="member-name-link">gameEnded</a><wbr>(<a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
- <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#gameEnded(com.comp2042.Snake)" class="member-name-link">gameEnded</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Tests whether the run is won or the snake is dead.</div>
+<div class="block">Tests whether the snake is currently dead.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handle(javafx.scene.input.KeyEvent)" class="member-name-link">handle</a><wbr>(javafx.scene.input.KeyEvent&nbsp;event)</code></div>
@@ -1091,18 +1090,16 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="gameEnded(com.comp2042.Game,com.comp2042.Snake)">
+<section class="detail" id="gameEnded(com.comp2042.Snake)">
 <h3>gameEnded</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">gameEnded</span><wbr><span class="parameters">(<a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
- <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake)</span></div>
-<div class="block">Tests whether the run is won or the snake is dead.</div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">gameEnded</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake)</span></div>
+<div class="block">Tests whether the snake is currently dead.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>game</code> - run model containing dimensions and currency</dd>
 <dd><code>snake</code> - snake model for this operation</dd>
 <dt>Returns:</dt>
-<dd>true when the game is won or the snake is marked dead</dd>
+<dd>true when the snake is marked dead</dd>
 </dl>
 </div>
 </section>

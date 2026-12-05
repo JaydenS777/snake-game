@@ -102,7 +102,7 @@ Owned skills appear two per row in a scrollable sidebar. Red/gold upgrades and r
 
 ## 4. Implemented but Not Working Properly / Known Limitations
 
-- The original win condition counts growth-coin pickups against a fixed grid-based target. Shop shortening and revival now reduce length independently, so winning does not necessarily mean filling the board.
+The game uses an endless survival mode with no fixed victory target. Collect coins and survive to achieve the highest score possible.
 - Cross-computer layout was checked using simulated JavaFX viewport sizes. A final test on a second physical computer remains to be recorded.
 - Fullscreen Alt+Tab behavior was tested through JavaFX focus interruption simulation. Performance and focus behavior may differ between graphics drivers.
 - Legacy silver/rainbow coin classes and unused older art remain in the project, although current spawning excludes them.
@@ -161,7 +161,7 @@ This is a partial separation of responsibilities. `GameController` still coordin
 
 ### Testing
 
-Run `mvnw.cmd test`. On 30 November 2026, 72 tests passed with zero failures or errors on JDK 25.
+Run `mvnw.cmd test`. On 5 December 2026, 71 tests passed with zero failures or errors on JDK 25.
 
 Tests are in `src/test/java/com/comp2042/`:
 - Movement, geometry, reversal prevention and wrapped adjacency.

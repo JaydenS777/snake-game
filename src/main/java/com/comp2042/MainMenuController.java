@@ -187,7 +187,6 @@ public class MainMenuController {
         gameScene.setOnKeyReleased(controller::handleKeyReleased);
 
         gameView.makeScene(snek, coins);
-        gameView.restartButton.setOnAction(event -> controller.restart());
         gameView.resumeButton.setOnAction(event -> controller.resumeGame());
         gameView.pauseRestartButton.setOnAction(event -> controller.restart());
         gameView.exitToMenuButton.setOnAction(event -> controller.exitToMenu());

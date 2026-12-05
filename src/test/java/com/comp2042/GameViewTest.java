@@ -8,13 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GameViewTest {
 
-    @Test
-    void restartButtonIsOnlyShownAfterGameEnds() {
-        assertFalse(GameView.shouldShowRestartButton(false));
-        assertTrue(GameView.shouldShowRestartButton(true));
-    }
-
-    @Test
+@Test
     void gameOverOverlayIsShownOnlyWhenTheSnakeIsDead() {
         assertFalse(GameView.shouldShowGameOverOverlay(false));
         assertTrue(GameView.shouldShowGameOverOverlay(true));
